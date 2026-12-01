@@ -50,7 +50,7 @@ Fitted on Jan 2024 – Jul 2025 only, then forecast the last 3 months the model 
 ## How to use it on a real file
 
 1. Put the client's monthly sales file at `data/raw/monthly_sales_SAMPLE.csv` (same columns: month, year, month_no, sales_pkr, orders, units, plus one column per category).
-2. Re-run `python3 src/generate_data.py` is skipped — instead `python3 src/forecast.py`, `python3 src/build_sqlite.py`, `python3 src/analyze.py`, `python3 src/build_workbook.py`, `python3 src/checks.py` — the report, the workbook and the checks rebuild themselves from the new rows.
+2. Skip `src/generate_data.py` (it only makes the demo file) — instead run `python3 src/forecast.py`, `python3 src/build_sqlite.py`, `python3 src/analyze.py`, `python3 src/build_workbook.py`, `python3 src/checks.py` — the report, the workbook and the checks rebuild themselves from the new rows.
 3. The SQL in `sql/forecast_model.sql` stays with the client: re-running it on next month's sales re-forecasts the next 6 months the same way.
 
 ## Limits — what this delivery does not do

@@ -37,7 +37,6 @@ NOTES = {
     (2024, 11): "Wedding season",
     (2025, 3): "Ramadan + Eid al-Fitr — peak",
     (2025, 6): "Eid al-Adha + summer cooling demand",
-    (2025, 11): "—",
     (2024, 1): "Winter dip",
     (2025, 1): "Winter dip",
     (2024, 12): "Winter dip",

@@ -109,7 +109,7 @@ client's monthly sales file ──▶ src/forecast.py ──▶ data/processed/f
 | Backtest MAPE (Aug–Oct 2025) | 4.82% |
 | Trend slope | +PKR 38,079 / month |
 | SQL recompute vs Python | 6/6 forecast months within 1% |
-| Checks | 100+ passing (`python3 src/checks.py`) |
+| Checks | 132 passing (`python3 src/checks.py`) |
 
 Verification: `python3 src/checks.py` (132 checks pass — file shape,
 money reconciliation to the rupee, seasonal indices, trend and
@@ -143,7 +143,7 @@ to the Python recompute.
   reader that does not calculate formulas will show blanks instead of
   KPI values.
 
-## How to run it (under 5 steps)
+## How to run it
 
 First time only: `pip install -r requirements.txt` (only openpyxl;
 the forecast itself is Python stdlib).

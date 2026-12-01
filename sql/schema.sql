@@ -3,7 +3,7 @@
 -- (one row per month per category), one category dimension, and the
 -- forecast fact (one row per forecast month). The forecast logic
 -- lives in sql/forecast_model.sql and recomputes the trend +
--- seasonal-index forecast from fact_monthly_sales, so the SQL can
+-- seasonal-index forecast from fact_monthly_totals, so the SQL can
 -- be checked against the Python model.
 --
 -- Run:  sqlite3 data/processed/sales.db < sql/schema.sql

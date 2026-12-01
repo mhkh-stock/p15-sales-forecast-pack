@@ -15,6 +15,7 @@ All checks must pass. A failure prints FAILED and exits non-zero.
 """
 import csv
 import json
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -275,6 +276,23 @@ def main():
           all(isinstance(wi.cell(row=r, column=c).value, str)
               and wi.cell(row=r, column=c).value.startswith("=")
               for r in range(7, 13) for c in (2, 3, 4, 5)))
+    # What-If growth must compound from the FIRST forecast month:
+    # at +2% growth / +5% uplift, month i gets (1.02)^(i+1) * 1.05.
+    # (The old formula used (ROW()-7), so Nov 2025 got exponent 0
+    # and a +2% input changed nothing in the first month.)
+    for i, f in enumerate(fc_csv):
+        row = 7 + i
+        formula = wi.cell(row=row, column=3).value
+        base = int(f["forecast_pkr"])
+        expr = formula.lstrip("=").replace(f"B{row}", str(base))
+        expr = expr.replace("$B$3", "0.02").replace("$B$4", "0.05")
+        expr = expr.replace("ROW()", str(row))
+        assert re.fullmatch(r"[0-9.+\-*/()^ ]+", expr), expr
+        expr = expr.replace("^", "**")
+        got = eval(expr)  # noqa: S307 — expr is regex-validated numerics only
+        want = base * (1.02 ** (i + 1)) * 1.05
+        check(f"What-If +2%/+5% {f['month']} compounds from month 1",
+              abs(got - want) < 1.0, f"{got} vs {want}")
     db_ws = wb["Dashboard"]
     kpi_formulas = [db_ws.cell(row=r, column=2).value for r in range(5, 18)]
     check("Dashboard KPIs are formulas",

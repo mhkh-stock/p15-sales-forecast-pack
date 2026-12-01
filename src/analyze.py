@@ -120,8 +120,9 @@ def main():
                  "`data/raw/monthly_sales_SAMPLE.csv` (same columns: month, "
                  "year, month_no, sales_pkr, orders, units, plus one column "
                  "per category).")
-    lines.append("2. Re-run `python3 src/generate_data.py` is skipped — instead "
-                 "`python3 src/forecast.py`, `python3 src/build_sqlite.py`, "
+    lines.append("2. Skip `src/generate_data.py` (it only makes the demo "
+                 "file) — instead run `python3 src/forecast.py`, "
+                 "`python3 src/build_sqlite.py`, "
                  "`python3 src/analyze.py`, `python3 src/build_workbook.py`, "
                  "`python3 src/checks.py` — the report, the workbook and the "
                  "checks rebuild themselves from the new rows.")

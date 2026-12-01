@@ -273,7 +273,7 @@ def main():
         wi.cell(row=row, column=1, value=f["month"])
         wi.cell(row=row, column=2, value=f"='Forecast'!F{2 + i}")
         wi.cell(row=row, column=3,
-               value=f"=B{row}*(1+$B$3)^(ROW()-7)*(1+$B$4)")
+               value=f"=B{row}*(1+$B$3)^(ROW()-6)*(1+$B$4)")
         wi.cell(row=row, column=4, value=f"=C{row}-B{row}")
         wi.cell(row=row, column=5, value=f"=IFERROR(D{row}/B{row},\"\")")
     wi.cell(row=13, column=1, value="TOTAL").font = Font(bold=True)
