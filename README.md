@@ -44,7 +44,7 @@ stress-test the plan.
 | `src/build_sqlite.py` | Loads sales + forecast into SQLite |
 | `src/analyze.py` | Regenerates the report — every number recomputed, never typed |
 | `src/build_workbook.py` | Builds the workbook: 6 sheets, live formulas |
-| `src/checks.py` | Data-quality + reconciliation checks as code — 132 checks, all passing |
+| `src/checks.py` | Data-quality + reconciliation checks as code — 138 checks, all passing |
 | `requirements.txt` | Pinned: `openpyxl==3.1.2` (Python 3.12; the forecast itself is stdlib-only) |
 
 ## How it fits together
@@ -60,7 +60,7 @@ client's monthly sales file ──▶ src/forecast.py ──▶ data/processed/f
                                      │
                                      ▼
                              src/build_workbook.py ──▶ outputs/sales_forecast_SAMPLE.xlsx
-                                     ▲ src/checks.py verifies all of it (132 checks)
+                                     ▲ src/checks.py verifies all of it (138 checks)
 ```
 
 ## How the forecast works
@@ -109,9 +109,9 @@ client's monthly sales file ──▶ src/forecast.py ──▶ data/processed/f
 | Backtest MAPE (Aug–Oct 2025) | 4.82% |
 | Trend slope | +PKR 38,079 / month |
 | SQL recompute vs Python | 6/6 forecast months within 1% |
-| Checks | 132 passing (`python3 src/checks.py`) |
+| Checks | 138 passing (`python3 src/checks.py`) |
 
-Verification: `python3 src/checks.py` (132 checks pass — file shape,
+Verification: `python3 src/checks.py` (138 checks pass — file shape,
 money reconciliation to the rupee, seasonal indices, trend and
 forecast recomputed independently, backtest MAPE recomputed, SQL
 forecast agreeing with Python, SQLite integrity, workbook structure
@@ -154,7 +154,7 @@ the forecast itself is Python stdlib).
 3. `python3 src/build_sqlite.py` — loads everything into SQLite.
 4. `python3 src/analyze.py` — regenerates the report.
 5. `python3 src/build_workbook.py` — rebuilds the workbook.
-6. `python3 src/checks.py` — 132 checks, all must pass.
+6. `python3 src/checks.py` — 138 checks, all must pass.
 7. Open `outputs/sales_forecast_SAMPLE.xlsx` — that is the deliverable.
 8. To reuse it for a real client: put their file in place of the demo
    one and re-run steps 2–6 — the report, the workbook and the checks

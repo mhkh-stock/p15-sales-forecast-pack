@@ -11,7 +11,7 @@ backtest (the model forecast 3 months it had never seen), and a
 What-If sheet where the owner changes the growth rate and the
 seasonal uplift and watches the forecast move. Delivered on this
 sample: 22 months of history (PKR 68,170,300), a 6-month forecast of
-PKR 21,306,134, a backtest MAPE of 4.82%, 132 data-quality checks
+PKR 21,306,134, a backtest MAPE of 4.82%, 138 data-quality checks
 passing, and the SQL that re-forecasts next month the same way.
 
 ## Tiers
